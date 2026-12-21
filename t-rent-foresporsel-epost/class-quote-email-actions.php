@@ -91,7 +91,7 @@ final class Quote_Email_Actions
         echo '<td style="padding:6px;"><a href="' . esc_url($approve_url) . '" style="' . $button . 'background-color:#15803d;">&#10003; Godkjenn</a></td>';
         echo '<td style="padding:6px;"><a href="' . esc_url($cancel_url) . '" style="' . $button . 'background-color:#b91c1c;">&#10005; Avslå</a></td>';
         echo '</tr></table>';
-        echo '<p style="margin:16px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#9ca3af;">Du får en bekreftelsesside før noe endres. Lenkene gjelder bare denne forespørselen og utløper etter ' . esc_html((string) self::link_lifetime_days()) . ' dager.</p>';
+        echo '<p style="margin:16px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#9ca3af;">«Godkjenn» godkjenner med én gang, og kunden får e-post. Ved «Avslå» kan du skrive en begrunnelse. Lenkene gjelder bare denne forespørselen og utløper etter ' . esc_html((string) self::link_lifetime_days()) . ' dager.</p>';
         echo '</td></tr></table>';
     }
 
@@ -314,10 +314,37 @@ final class Quote_Email_Actions
             ? sanitize_key(wp_unslash($_GET[self::QUERY_DONE]))
             : '';
 
+        if ($view === 'approve' && $done === '' && self::is_open_status((string) get_post_status($quote_id))) {
+            self::render_auto_approve($quote_id);
+            exit;
+        }
+
         self::render_document('Forespørsel #' . $quote_id, function () use ($quote_id, $view, $done) {
             self::render_page_body($quote_id, $view, $done);
         });
         exit;
+    }
+
+    /**
+     * One tap from the email: the page posts the approval by itself as soon
+     * as it opens in a browser, so no second confirmation is needed.
+     *
+     * The approval is still made by a POST sent from the page's script, not
+     * by the link itself. Link scanners that only fetch the URL (and run no
+     * scripts) therefore cannot approve a quote by accident.
+     */
+    private static function render_auto_approve($quote_id)
+    {
+        $action = esc_url(remove_query_arg(self::QUERY_DONE));
+
+        self::render_document('Forespørsel #' . $quote_id, function () use ($action) {
+            echo '<form id="tr-auto-approve" method="post" action="' . $action . '" class="tr-card">';
+            echo '<input type="hidden" name="t_rent_quote_decision" value="approve">';
+            echo '<p style="margin:0 0 12px;font-weight:600">Godkjenner forespørselen …</p>';
+            echo '<noscript><button class="tr-btn tr-btn-approve" type="submit">Godkjenn</button></noscript>';
+            echo '</form>';
+            echo '<script>document.getElementById("tr-auto-approve").submit();</script>';
+        });
     }
 
     private static function is_post()

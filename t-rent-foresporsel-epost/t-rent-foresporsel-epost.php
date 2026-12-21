@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Forespørsel fra e-post
  * Description: Knappene «Godkjenn» og «Avslå» i e-posten om nye RnB-forespørsler, med valgfri begrunnelse ved avslag. Ingen innlogging nødvendig.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: T-Rent
  * Requires at least: 6.0
  * Requires PHP: 7.4
