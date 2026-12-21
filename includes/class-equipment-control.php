@@ -67,7 +67,7 @@ final class Equipment_Control
     {
         $version = defined('T_RENT_ADMIN_APP_VERSION')
             ? T_RENT_ADMIN_APP_VERSION
-            : '2.5.0';
+            : '2.4.0';
 
         if ((string) get_option(self::REWRITE_VERSION_OPTION, '') === $version) {
             return;
@@ -287,7 +287,7 @@ final class Equipment_Control
     {
         $version = defined('T_RENT_ADMIN_APP_VERSION')
             ? T_RENT_ADMIN_APP_VERSION
-            : '2.5.0';
+            : '2.4.0';
 
         return "'use strict';\n"
             . 'const T_RENT_APP_VERSION = ' . wp_json_encode((string) $version) . ";\n"
@@ -327,7 +327,7 @@ final class Equipment_Control
     {
         $version = defined('T_RENT_ADMIN_APP_VERSION')
             ? T_RENT_ADMIN_APP_VERSION
-            : '2.5.0';
+            : '2.4.0';
 
         return add_query_arg(
             'version',
@@ -442,7 +442,7 @@ final class Equipment_Control
             : $this->public_url($token);
         $version = defined('T_RENT_ADMIN_APP_VERSION')
             ? T_RENT_ADMIN_APP_VERSION
-            : '2.5.0';
+            : '2.4.0';
 
         status_header(200);
         header('Content-Type: text/html; charset=' . get_bloginfo('charset'));
@@ -497,7 +497,7 @@ final class Equipment_Control
         $scope = self::app_base_url();
         $version = defined('T_RENT_ADMIN_APP_VERSION')
             ? T_RENT_ADMIN_APP_VERSION
-            : '2.5.0';
+            : '2.4.0';
         ?>
         <script>
             (function () {

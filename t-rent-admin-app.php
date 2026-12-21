@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: T-Rent Admin App
- * Description: Utstyrskontroll, manuell datoblokkering og godkjenning av forespørsler fra e-post for T-Rents RnB-utleie.
- * Version: 2.5.0
+ * Description: Utstyrskontroll og manuell datoblokkering for T-Rents RnB-utleie.
+ * Version: 2.4.0
  * Author: T-Rent
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('T_RENT_ADMIN_APP_VERSION')) {
-    define('T_RENT_ADMIN_APP_VERSION', '2.5.0');
+    define('T_RENT_ADMIN_APP_VERSION', '2.4.0');
 }
 if (!defined('T_RENT_ADMIN_APP_FILE')) {
     define('T_RENT_ADMIN_APP_FILE', __FILE__);
@@ -23,7 +23,6 @@ if (!defined('T_RENT_ADMIN_APP_FILE')) {
 
 require_once __DIR__ . '/includes/class-equipment-control.php';
 require_once __DIR__ . '/includes/class-date-blocker.php';
-require_once __DIR__ . '/includes/class-quote-email-actions.php';
 
 add_action('plugins_loaded', static function () {
     if (!class_exists('WooCommerce')) {
@@ -44,5 +43,4 @@ add_action('plugins_loaded', static function () {
 
     new \TRent_Drift\Equipment_Control();
     \TRent_Drift\Date_Blocker::init();
-    \TRent_Drift\Quote_Email_Actions::init();
 }, 30);

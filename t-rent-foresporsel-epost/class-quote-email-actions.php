@@ -1,6 +1,6 @@
 <?php
 
-namespace TRent_Drift;
+namespace TRent_Foresporsel;
 
 if (!defined('ABSPATH')) {
     exit;
