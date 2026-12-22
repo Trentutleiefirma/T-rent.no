@@ -64,7 +64,7 @@ body .trf button.trf-apne {
 	border-radius: 0;
 	box-shadow: none !important;
 	color: #161616 !important;
-	font-size: 11.5px;
+	font-size: 10.5px;
 	font-weight: 700;
 	line-height: 1.2;
 	text-transform: none;
@@ -89,8 +89,8 @@ body .trf button.trf-mer {
 	border-radius: 50%;
 	background: #161616;
 }
-.trf-rad .trf-ikon { flex-basis: 30px; width: 30px; height: 30px; }
-.trf-rad .trf-ikon svg { width: 22px; height: 22px; }
+.trf-rad .trf-ikon { flex-basis: 26px; width: 26px; height: 26px; }
+.trf-rad .trf-ikon svg { width: 19px; height: 19px; }
 .trf-ikon svg {
 	width: 26px;
 	height: 26px;
