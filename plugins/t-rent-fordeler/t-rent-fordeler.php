@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Fordeler på forsiden
  * Description: Kompakt topp på forsiden med tre små fordeler og et panel med mer info.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: T-Rent
  */
 
@@ -37,9 +37,10 @@ function trent_fordeler_liste() {
 			array( 'Dårlig vær? Du kan bytte til en annen dag, hvis utstyret er ledig.', 'Bad weather? You can move to another day, if the equipment is available.' ),
 		),
 		array(
-			'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-			array( 'Personlig hjelp', 'Personal help' ),
-			array( 'Jeg kjenner utstyret og hjelper deg i gang.', 'I know the equipment and help you get started.' ),
+			'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+			array( 'Personlig service hele veien', 'Personal service all the way' ),
+			array( 'Ring meg – jeg er tilgjengelig og hjelper deg å finne en løsning.', 'Call me – I am available and will help you find a solution.' ),
+			'92072993',
 		),
 		array(
 			'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -66,8 +67,8 @@ function trent_fordeler_assets() {
 		return;
 	}
 	$url = plugin_dir_url( __FILE__ );
-	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.0.0' );
-	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.0.0', true );
+	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.1.0' );
+	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.1.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'trent_fordeler_assets', 999 );
 
@@ -91,7 +92,11 @@ function trent_fordeler_footer() {
 	echo '<div class="trf-topp"><h2 id="trf-tittel">' . trent_fordeler_tekst( 'Fordeler', 'Benefits' ) . '</h2>';
 	echo '<form method="dialog"><button class="trf-lukk" aria-label="Lukk / Close">×</button></form></div><ul>';
 	foreach ( $liste as $f ) {
-		echo '<li>' . trent_fordeler_ikon( $f[0] ) . '<div><strong>' . trent_fordeler_tekst( ...$f[1] ) . '</strong><p>' . trent_fordeler_tekst( ...$f[2] ) . '</p></div></li>';
+		echo '<li>' . trent_fordeler_ikon( $f[0] ) . '<div><strong>' . trent_fordeler_tekst( ...$f[1] ) . '</strong><p>' . trent_fordeler_tekst( ...$f[2] ) . '</p>';
+		if ( isset( $f[3] ) ) {
+			echo '<a class="trf-ring" href="tel:+47' . esc_attr( $f[3] ) . '">' . trent_fordeler_tekst( 'Ring 920 72 993', 'Call 920 72 993' ) . '</a>';
+		}
+		echo '</div></li>';
 	}
 	echo '</ul></dialog>';
 }

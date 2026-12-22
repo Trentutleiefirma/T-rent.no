@@ -21,6 +21,19 @@
 	}
 }
 
+/* «Kategorier» skjules visuelt, men beholdes for Google og skjermlesere.
+   Slett denne regelen for å få ordet tilbake. */
+body.home .entry-header .entry-title {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 /* «Ta kontakt» – telefonnummeret står allerede nederst på siden. */
 body.home .trccb-call-button { display: none !important; }
 
@@ -28,11 +41,11 @@ body .trf-en, body.trent-lang-en .trf-no { display: none; }
 body.trent-lang-en .trf-en { display: inline; }
 
 .trf { text-align: center; color: #161616; padding: 0 8px; }
-.trf-tider { margin: 2px 0 12px; font-size: 14px; font-weight: 700; }
+.trf-tider { margin: 2px 0 10px; font-size: 14px; font-weight: 700; }
 .trf-rad {
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-	max-width: 420px;
+	max-width: 360px;
 	margin: 0 auto !important;
 	padding: 0 !important;
 	list-style: none;
@@ -42,7 +55,7 @@ body .trf button.trf-apne {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 6px;
+	gap: 4px;
 	width: 100%;
 	margin: 0;
 	padding: 0 2px;
@@ -51,7 +64,7 @@ body .trf button.trf-apne {
 	border-radius: 0;
 	box-shadow: none !important;
 	color: #161616 !important;
-	font-size: 13px;
+	font-size: 11.5px;
 	font-weight: 700;
 	line-height: 1.2;
 	text-transform: none;
@@ -61,9 +74,9 @@ body .trf button.trf-apne {
 body .trf button.trf-mer {
 	display: inline-block;
 	width: auto;
-	margin-top: 12px;
-	border-bottom: 2px solid #161616 !important;
-	font-size: 14px;
+	margin-top: 8px;
+	border-bottom: 1px solid #161616 !important;
+	font-size: 12.5px;
 }
 
 .trf-ikon {
@@ -76,6 +89,8 @@ body .trf button.trf-mer {
 	border-radius: 50%;
 	background: #161616;
 }
+.trf-rad .trf-ikon { flex-basis: 28px; width: 28px; height: 28px; }
+.trf-rad .trf-ikon svg { width: 16px; height: 16px; }
 .trf-ikon svg {
 	width: 21px;
 	height: 21px;
@@ -93,16 +108,16 @@ dialog.trf-panel {
 	max-width: 480px;
 	max-height: 85vh;
 	margin: auto auto 0;
-	padding: 16px 20px 24px;
+	padding: 0 0 16px;
 	border: 0;
 	border-radius: 18px 18px 0 0;
-	background: #fff;
+	background: #fdc000;
 	color: #161616;
 	overflow-y: auto;
 }
 dialog.trf-panel::backdrop { background: rgba(0, 0, 0, .55); }
-.trf-topp { display: flex; justify-content: space-between; align-items: center; }
-.trf-topp h2 { margin: 0; font-size: 24px; color: #161616; }
+.trf-topp { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 10px 20px; background: #161616; }
+.trf-topp h2 { margin: 0; font-size: 22px; color: #fdc000; }
 .trf-topp form { margin: 0; }
 body .trf-panel button.trf-lukk {
 	width: 40px;
@@ -110,14 +125,16 @@ body .trf-panel button.trf-lukk {
 	padding: 0;
 	background: none !important;
 	border: 0 !important;
-	color: #161616 !important;
+	color: #fdc000 !important;
 	font-size: 28px;
 	line-height: 1;
 	cursor: pointer;
 }
-.trf-panel ul { margin: 8px 0 0 !important; padding: 0 !important; list-style: none; }
-.trf-panel li { display: flex; gap: 14px; margin: 0 !important; padding: 12px 0; border-top: 1px solid #e6e6e6; }
-.trf-panel p { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: #333; }
+.trf-panel ul { margin: 0 !important; padding: 0 20px !important; list-style: none; }
+.trf-panel li { display: flex; gap: 14px; margin: 0 !important; padding: 12px 0; border-top: 1px solid rgba(22, 22, 22, .25); }
+.trf-panel li:first-child { border-top: 0; }
+.trf-panel p { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: #161616; }
+body .trf-panel a.trf-ring { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: #161616; color: #fdc000; font-size: 14px; font-weight: 700; text-decoration: none; }
 
 @media screen and (max-width: 767px) {
 	body.home.page-id-51 {
