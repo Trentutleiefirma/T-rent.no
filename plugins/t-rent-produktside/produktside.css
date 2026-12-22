@@ -1,0 +1,44 @@
+@media screen and (max-width: 767px) {
+	/* Topp: liten logo, og ingen tom plass under den. */
+	body.single-product #masthead .site-branding { padding: 8px 0 !important; margin: 0 !important; }
+	body.single-product #masthead .custom-logo-link { display: block; line-height: 0; text-align: center; }
+	body.single-product #masthead img.custom-logo {
+		display: block;
+		width: 96px !important;
+		height: auto !important;
+		margin: 0 auto !important;
+	}
+	body.single-product #masthead .nav-menu-header-center,
+	body.single-product #masthead .nav-menu-header-center .main-navigation {
+		height: 0 !important;
+		min-height: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		overflow: visible !important;
+	}
+	body.single-product #masthead .nav-menu-header-right { display: none !important; }
+	body.single-product .site-wrapper,
+	body.single-product .site-wrapper > main { margin-top: 0 !important; padding-top: 0 !important; }
+
+	/* Bilder, navn og pris. */
+	body.single-product div.product .woocommerce-product-gallery { margin-bottom: 8px !important; }
+	body.single-product div.product .summary { margin: 0 0 16px !important; }
+	body.single-product div.product h1.product_title { margin: 6px 0 2px !important; }
+	body.single-product div.product .summary .price { margin: 0 0 10px !important; }
+
+	/* Henteinformasjon: vanlig skrift, lettere å lese. */
+	body.single-product .woocommerce-product-details__short-description,
+	body.single-product .woocommerce-product-details__short-description * {
+		font-weight: 400 !important;
+		font-size: 15px !important;
+		line-height: 1.35 !important;
+	}
+	body.single-product .woocommerce-product-details__short-description p { margin: 0 0 8px !important; }
+
+	/* Dato- og klokkefeltene tett sammen. */
+	body.single-product div.product form.cart { margin: 12px 0 16px !important; }
+	body.single-product form.cart .date-time-picker { margin: 0 0 8px !important; padding: 0 !important; }
+	body.single-product form.cart .date-time-picker > span { margin-top: 0 !important; margin-bottom: 0 !important; }
+	body.single-product form.cart #quote-content-confirm { margin-top: 4px !important; }
+	body.single-product form.cart .date-time-picker input::placeholder { font-size: 13px; }
+}
