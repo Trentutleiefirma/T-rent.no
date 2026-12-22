@@ -142,3 +142,18 @@ body .trf-panel button.trf-lukk {
 		--trent-mobile-content-top-space: 14px;
 	}
 }
+
+/*
+ * Lett skrift. Oswald er bare lastet i normal tykkelse, så fet skrift blir
+ * laget av nettleseren og ser klumpete ut.
+ */
+body.home #masthead .site-title a::before,
+body.home #masthead .site-title a::after { font-weight: 400 !important; }
+.trf-tider { font-weight: 400; font-size: 14px; }
+body .trf button.trf-apne { font-weight: 400; }
+.trf-panel h2, .trf-panel strong { font-weight: 400; }
+.trf-panel strong { font-size: 18px; }
+@media screen and (max-width: 767px) {
+	body.home #masthead .site-title a::before,
+	body.home #masthead .site-title a::after { font-size: clamp(20px, 6.6vw, 32px) !important; letter-spacing: .01em; }
+}
