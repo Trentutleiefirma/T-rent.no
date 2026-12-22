@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Annonser
  * Description: Oppretter nye utleieannonser som utkast, med samme utleieoppsett som et eksisterende produkt. Publiserer aldri selv.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: T-Rent
  */
 
@@ -21,8 +21,54 @@ function trent_annonser_kjor() {
 		}
 		update_option( $nokkel, trent_annonser_opprett( $mappe ), false );
 	}
+	trent_annonser_bygg_og_verktoy();
 }
 add_action( 'init', 'trent_annonser_kjor', 999 );
+
+/**
+ * Engangsjobb: «Verktøy» får navnet «Bygg & Verktøy», og dieselvarmeren legges der.
+ * Adressen til kategorien (verktoy) beholdes, så gamle lenker virker.
+ */
+function trent_annonser_bygg_og_verktoy() {
+	global $wpdb;
+	if ( get_option( 'trent_annonser_bygg_verktoy' ) ) {
+		return;
+	}
+	$kategori = get_term_by( 'slug', 'verktoy', 'product_cat' );
+	if ( ! $kategori ) {
+		return;
+	}
+	if ( 'Verktøy' === $kategori->name ) {
+		wp_update_term( $kategori->term_id, 'product_cat', array( 'name' => 'Bygg & Verktøy' ) );
+	}
+
+	// Flisen på framsiden har navnet skrevet inn i selve siden.
+	$forside = get_post( (int) get_option( 'page_on_front' ) );
+	if ( $forside && false !== strpos( $forside->post_content, '>Verktøy</a>' ) ) {
+		// Uten innlogget bruker ville WordPress ellers vasket bort deler av siden.
+		kses_remove_filters();
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $forside->ID,
+					'post_content' => str_replace( '>Verktøy</a>', '>Bygg &amp; Verktøy</a>', $forside->post_content ),
+				)
+			)
+		);
+		kses_init();
+	}
+
+	if ( preg_match( '/#(\d+)/', (string) get_option( 'trent_annonse_dieselvarmer-20kw' ), $treff ) && get_post( (int) $treff[1] ) ) {
+		$id = (int) $treff[1];
+		wp_set_object_terms( $id, array( (int) $kategori->term_id ), 'product_cat' );
+		// WordPress viser « - » som lang strek. Skrives direkte, så utleieoppsettet ikke lagres på nytt.
+		if ( 'Dieselvarmer 20 kW - byggtørk' === get_post( $id )->post_title ) {
+			$wpdb->update( $wpdb->posts, array( 'post_title' => 'Dieselvarmer 20 kW byggtørk' ), array( 'ID' => $id ) );
+			clean_post_cache( $id );
+		}
+		update_option( 'trent_annonser_bygg_verktoy', 'ferdig', false );
+	}
+}
 
 /** Bytter verdier rekursivt og teller treffene. */
 function trent_annonser_bytt( $verdi, $kart, &$treff ) {
