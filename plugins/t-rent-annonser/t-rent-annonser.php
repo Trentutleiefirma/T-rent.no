@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Annonser
  * Description: Oppretter nye utleieannonser som utkast, med samme utleieoppsett som et eksisterende produkt. Publiserer aldri selv.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: T-Rent
  */
 
@@ -22,6 +22,7 @@ function trent_annonser_kjor() {
 		update_option( $nokkel, trent_annonser_opprett( $mappe ), false );
 	}
 	trent_annonser_bygg_og_verktoy();
+	trent_annonser_rett_dieselvarmer();
 }
 add_action( 'init', 'trent_annonser_kjor', 999 );
 
@@ -88,6 +89,82 @@ function trent_annonser_bytt( $verdi, $kart, &$treff ) {
 	return $verdi;
 }
 
+/** Sant for felter som kobler annonsen til andre maskiner. */
+function trent_annonser_er_kobling( $felt, $verdi ) {
+	if ( '_product_image_gallery' === $felt || preg_match( '/pric|cost|rate|range|day/i', $felt ) ) {
+		return false;
+	}
+	if ( preg_match( '/linked|kobl|upsell|crosssell|_children$/i', $felt ) ) {
+		return true;
+	}
+	// En ren liste med produktnumre er også en kobling, uansett hva feltet heter.
+	if ( is_string( $verdi ) && preg_match( '/^\s*\d+(\s*,\s*\d+)+\s*$/', $verdi ) ) {
+		$verdi = explode( ',', $verdi );
+	}
+	if ( ! is_array( $verdi ) || ! $verdi ) {
+		return false;
+	}
+	foreach ( $verdi as $id ) {
+		if ( ! is_numeric( $id ) || 'product' !== get_post_type( (int) $id ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/** Engangsjobb: fjerner koblede maskiner fra dieselvarmeren og bytter hovedbildet. */
+function trent_annonser_rett_dieselvarmer() {
+	if ( get_option( 'trent_annonser_rettet_dieselvarmer' ) ) {
+		return;
+	}
+	if ( ! preg_match( '/#(\d+)/', (string) get_option( 'trent_annonse_dieselvarmer-20kw' ), $treff ) ) {
+		return;
+	}
+	$id = (int) $treff[1];
+	if ( 'product' !== get_post_type( $id ) || ! add_option( 'trent_annonser_rettet_dieselvarmer', 'Arbeider ...', '', false ) ) {
+		return;
+	}
+
+	$fjernet = array();
+	foreach ( get_post_meta( $id ) as $felt => $verdier ) {
+		foreach ( $verdier as $verdi ) {
+			if ( trent_annonser_er_kobling( $felt, maybe_unserialize( $verdi ) ) ) {
+				delete_post_meta( $id, $felt );
+				$fjernet[] = $felt;
+				break;
+			}
+		}
+	}
+
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = wp_tempnam( '4.jpg' );
+	copy( __DIR__ . '/annonser/dieselvarmer-20kw/4.jpg', $tmp );
+	$bilde = media_handle_sideload(
+		array(
+			'name'     => 'dieselvarmer-20kw-forfra.jpg',
+			'tmp_name' => $tmp,
+		),
+		$id,
+		'Dieselvarmer 20 kW byggtørk'
+	);
+	if ( is_wp_error( $bilde ) ) {
+		delete_option( 'trent_annonser_rettet_dieselvarmer' );
+		return;
+	}
+	$gammelt = (int) get_post_meta( $id, '_thumbnail_id', true );
+	$galleri = array_filter( explode( ',', (string) get_post_meta( $id, '_product_image_gallery', true ) ) );
+	update_post_meta( $id, '_thumbnail_id', $bilde );
+	update_post_meta( $id, '_product_image_gallery', implode( ',', array_diff( $galleri, array( (string) $gammelt ) ) ) );
+	clean_post_cache( $id );
+
+	// Skrives i bildets beskrivelse, så resultatet kan kontrolleres.
+	$resultat = 'Koblede felter fjernet: ' . ( $fjernet ? implode( ', ', $fjernet ) : 'ingen funnet' );
+	wp_update_post( array( 'ID' => $bilde, 'post_content' => $resultat ) );
+	update_option( 'trent_annonser_rettet_dieselvarmer', $resultat, false );
+}
+
 /** Kopierer alle metafelter, bortsett fra det som hører til akkurat den gamle annonsen. */
 function trent_annonser_kopier_meta( $fra, $til, $priser, $inventar, &$treff ) {
 	$hopp = '/^(_edit_|_wp_old|_thumbnail_id$|_product_image_gallery$|_sku$|_global_unique_id$|total_sales$|_wc_(average_rating|rating_count|review_count)|_yoast|_wc_gla|_oembed)|availab|maskin|sms/i';
@@ -97,6 +174,9 @@ function trent_annonser_kopier_meta( $fra, $til, $priser, $inventar, &$treff ) {
 		}
 		foreach ( $verdier as $verdi ) {
 			$verdi = maybe_unserialize( $verdi );
+			if ( trent_annonser_er_kobling( $felt, $verdi ) ) {
+				continue;
+			}
 			if ( preg_match( '/pric|cost|rate|range/i', $felt ) ) {
 				$verdi = trent_annonser_bytt( $verdi, $priser, $treff );
 			} elseif ( $inventar && false !== stripos( $felt, 'inventory' ) ) {
