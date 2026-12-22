@@ -115,6 +115,8 @@ function trent_annonser_opprett( $mappe ) {
 	$priser  = $data['priser'];
 	$treff   = array();
 	$kobling = array();
+	$dep     = $data['depositum'];
+	$byttet  = false;
 	foreach ( $koblet as $gammel ) {
 		$inv = get_post( $gammel );
 		if ( ! $inv ) {
@@ -138,7 +140,13 @@ function trent_annonser_opprett( $mappe ) {
 		foreach ( get_object_taxonomies( $inv->post_type ) as $tax ) {
 			$termer = wp_get_object_terms( $gammel, $tax, array( 'fields' => 'ids' ) );
 			if ( ! is_wp_error( $termer ) && $termer ) {
-				wp_set_object_terms( $nytt, array_map( 'intval', $termer ), $tax );
+				$termer = array_map( 'intval', $termer );
+				$plass  = array_search( (int) $dep['fra'], $termer, true );
+				if ( false !== $plass && term_exists( (int) $dep['til'], $tax ) ) {
+					$termer[ $plass ] = (int) $dep['til'];
+					$byttet           = true;
+				}
+				wp_set_object_terms( $nytt, $termer, $tax );
 			}
 		}
 		trent_annonser_kopier_meta( $gammel, $nytt, $priser, array(), $treff );
@@ -146,12 +154,12 @@ function trent_annonser_opprett( $mappe ) {
 
 	trent_annonser_kopier_meta( $mal->ID, $ny, $priser, $kobling, $treff );
 
-	// Uten alle tre prisene på plass beholdes ingenting.
-	if ( ! $kobling || count( $treff ) !== count( $priser ) ) {
+	// Uten riktige priser og riktig depositum beholdes ingenting.
+	if ( ! $kobling || ! $byttet || count( $treff ) !== count( $priser ) ) {
 		foreach ( $opprettet as $id ) {
 			wp_delete_post( $id, true );
 		}
-		return 'Feil: fant ikke alle prisene i malen, så ingenting ble opprettet.';
+		return 'Feil: fant ikke prisene eller depositumet i malen, så ingenting ble opprettet.';
 	}
 
 	require_once ABSPATH . 'wp-admin/includes/file.php';
