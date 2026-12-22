@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Installatør
  * Description: Henter T-Rent-utvidelser fra GitHub, installerer, oppdaterer og aktiverer dem automatisk. Deaktiver denne for å stoppe.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: T-Rent
  */
 
@@ -28,6 +28,20 @@ function trent_installer_stopp() {
 }
 register_deactivation_hook( __FILE__, 'trent_installer_stopp' );
 
+/** Uten dette kan besøkende se gamle sider fra hurtigbufferen etter en oppdatering. */
+function trent_installer_tom_buffer() {
+	do_action( 'cache_enabler_clear_complete_cache' );
+}
+
+/** Tømmer én gang etter at installatøren selv er oppdatert. */
+function trent_installer_etter_egen_oppdatering() {
+	if ( '1.1.0' !== get_option( 'trent_installer_buffer' ) ) {
+		update_option( 'trent_installer_buffer', '1.1.0', false );
+		trent_installer_tom_buffer();
+	}
+}
+add_action( 'init', 'trent_installer_etter_egen_oppdatering', 1000 );
+
 /** Går gjennom listen på GitHub. Returnerer én linje per hendelse. */
 function trent_installer_kjor() {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -48,6 +62,7 @@ function trent_installer_kjor() {
 	$installert = get_plugins();
 	$feilet     = (array) get_option( 'trent_installer_feilet', array() );
 	$linjer     = array();
+	$endret     = false;
 
 	foreach ( $liste as $slug => $versjon ) {
 		// Bare egne utvidelser, aldri andres.
@@ -85,9 +100,14 @@ function trent_installer_kjor() {
 			}
 		}
 
+		$endret = true;
 		unset( $feilet[ $slug ] );
 		update_option( 'trent_installer_feilet', $feilet, false );
 		$linjer[] = "$slug $versjon: " . ( $finnes ? 'oppdatert.' : 'installert og aktivert.' );
+	}
+
+	if ( $endret ) {
+		trent_installer_tom_buffer();
 	}
 
 	return trent_installer_logg( $linjer );
