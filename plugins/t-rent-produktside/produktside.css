@@ -33,11 +33,12 @@
 		font-size: 15px !important;
 		line-height: 1.35 !important;
 	}
-	body.single-product .woocommerce-product-details__short-description p { margin: 0 0 8px !important; }
+	body.single-product .woocommerce-product-details__short-description p,
+	body.single-product .woocommerce-product-details__short-description h4 { margin: 0 0 6px !important; padding: 0 !important; }
 
 	/* Dato- og klokkefeltene tett sammen. */
-	body.single-product div.product form.cart { margin: 12px 0 16px !important; }
-	body.single-product form.cart .date-time-picker { margin: 0 0 8px !important; padding: 0 !important; }
+	body.single-product div.product form.cart { margin: 6px 0 16px !important; }
+	body.single-product form.cart .date-time-picker { display: block !important; margin: 0 !important; padding: 0 !important; line-height: 1 !important; }
 	body.single-product form.cart .date-time-picker > span { margin-top: 0 !important; margin-bottom: 0 !important; }
 	body.single-product form.cart #quote-content-confirm { margin-top: 4px !important; }
 	body.single-product form.cart .date-time-picker input::placeholder { font-size: 12.5px !important; letter-spacing: 0 !important; }
