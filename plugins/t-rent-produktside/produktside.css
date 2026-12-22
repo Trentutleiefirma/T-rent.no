@@ -38,7 +38,8 @@
 
 	/* Dato- og klokkefeltene tett sammen. */
 	body.single-product div.product form.cart { margin: 6px 0 16px !important; }
-	body.single-product form.cart .date-time-picker { display: block !important; margin: 0 !important; padding: 0 !important; line-height: 1 !important; }
+	/* flow-root: raden beholder høyden sin, så neste rad aldri legger seg oppå feltene. */
+	body.single-product form.cart .date-time-picker { display: flow-root !important; margin: 0 !important; padding: 0 !important; line-height: 1 !important; }
 	body.single-product form.cart .date-time-picker > span { margin-top: 0 !important; margin-bottom: 0 !important; }
 	body.single-product form.cart #quote-content-confirm { margin-top: 14px !important; }
 	body.single-product form.cart .date-time-picker input::placeholder { font-size: 12.5px !important; letter-spacing: 0 !important; }
