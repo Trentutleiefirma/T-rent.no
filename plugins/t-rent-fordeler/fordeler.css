@@ -1,0 +1,128 @@
+/* Overskriften på én linje på mobil. PC beholder to linjer i den smale kolonnen. */
+@media screen and (max-width: 767px) {
+	body.home #masthead .site-title { margin: 4px 0 0 !important; }
+	body.home #masthead .site-title a {
+		flex-direction: row !important;
+		justify-content: center;
+		gap: 0 !important;
+		font-size: 0 !important;
+		letter-spacing: 0 !important;
+		word-spacing: 0 !important;
+		white-space: nowrap;
+	}
+	body.home #masthead .site-title a::before,
+	body.home #masthead .site-title a::after {
+		font-size: clamp(22px, 7.4vw, 36px) !important;
+		letter-spacing: .02em;
+		line-height: 1.15 !important;
+	}
+	body.home #masthead .site-title a::after {
+		margin-left: .28em;
+	}
+}
+
+/* «Ta kontakt» – telefonnummeret står allerede nederst på siden. */
+body.home .trccb-call-button { display: none !important; }
+
+body .trf-en, body.trent-lang-en .trf-no { display: none; }
+body.trent-lang-en .trf-en { display: inline; }
+
+.trf { text-align: center; color: #161616; padding: 0 8px; }
+.trf-tider { margin: 2px 0 12px; font-size: 14px; font-weight: 700; }
+.trf-rad {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	max-width: 420px;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	list-style: none;
+}
+.trf-rad li { margin: 0 !important; }
+body .trf button.trf-apne {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	margin: 0;
+	padding: 0 2px;
+	background: none !important;
+	border: 0 !important;
+	border-radius: 0;
+	box-shadow: none !important;
+	color: #161616 !important;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-transform: none;
+	letter-spacing: 0;
+	cursor: pointer;
+}
+body .trf button.trf-mer {
+	display: inline-block;
+	width: auto;
+	margin-top: 12px;
+	border-bottom: 2px solid #161616 !important;
+	font-size: 14px;
+}
+
+.trf-ikon {
+	display: inline-flex;
+	flex: 0 0 38px;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: #161616;
+}
+.trf-ikon svg {
+	width: 21px;
+	height: 21px;
+	fill: none;
+	stroke: #fdc000;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Panel nederst på skjermen. */
+dialog.trf-panel {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 480px;
+	max-height: 85vh;
+	margin: auto auto 0;
+	padding: 16px 20px 24px;
+	border: 0;
+	border-radius: 18px 18px 0 0;
+	background: #fff;
+	color: #161616;
+	overflow-y: auto;
+}
+dialog.trf-panel::backdrop { background: rgba(0, 0, 0, .55); }
+.trf-topp { display: flex; justify-content: space-between; align-items: center; }
+.trf-topp h2 { margin: 0; font-size: 24px; color: #161616; }
+.trf-topp form { margin: 0; }
+body .trf-panel button.trf-lukk {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	background: none !important;
+	border: 0 !important;
+	color: #161616 !important;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+}
+.trf-panel ul { margin: 8px 0 0 !important; padding: 0 !important; list-style: none; }
+.trf-panel li { display: flex; gap: 14px; margin: 0 !important; padding: 12px 0; border-top: 1px solid #e6e6e6; }
+.trf-panel p { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: #333; }
+
+@media screen and (max-width: 767px) {
+	body.home.page-id-51 {
+		--trent-mobile-logo-size: 180px;
+		--trent-mobile-logo-top-space: 10px;
+		--trent-mobile-content-top-space: 14px;
+	}
+}
