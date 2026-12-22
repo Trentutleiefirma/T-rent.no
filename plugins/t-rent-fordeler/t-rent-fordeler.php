@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Fordeler på forsiden
  * Description: Kompakt topp på forsiden med tre små fordeler og et panel med mer info.
- * Version: 1.6.0
+ * Version: 1.7.0
  * Author: T-Rent
  */
 
@@ -66,8 +66,8 @@ function trent_fordeler_assets() {
 		return;
 	}
 	$url = plugin_dir_url( __FILE__ );
-	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.6.0' );
-	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.6.0', true );
+	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.7.0' );
+	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.7.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'trent_fordeler_assets', 999 );
 
