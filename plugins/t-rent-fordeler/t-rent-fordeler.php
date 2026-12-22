@@ -2,42 +2,11 @@
 /**
  * Plugin Name: T-Rent Fordeler på forsiden
  * Description: Kompakt topp på forsiden med tre små fordeler og et panel med mer info.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: T-Rent
- * Update URI: https://github.com/Trentutleiefirma/T-rent.no
  */
 
 defined( 'ABSPATH' ) || exit;
-
-define( 'TRENT_FORDELER_KILDE', 'https://raw.githubusercontent.com/Trentutleiefirma/T-rent.no/main/releases/' );
-
-/** Viser «Oppdater» under Utvidelser når det ligger en nyere versjon på GitHub. */
-function trent_fordeler_oppdatering( $update, $plugin_data, $plugin_file ) {
-	if ( plugin_basename( __FILE__ ) !== $plugin_file ) {
-		return $update;
-	}
-	$svar = wp_remote_get( TRENT_FORDELER_KILDE . 't-rent-fordeler.json', array( 'timeout' => 8 ) );
-	if ( is_wp_error( $svar ) || 200 !== wp_remote_retrieve_response_code( $svar ) ) {
-		return $update;
-	}
-	$info = json_decode( wp_remote_retrieve_body( $svar ), true );
-	if ( empty( $info['version'] ) ) {
-		return $update;
-	}
-	return array(
-		'slug'    => 't-rent-fordeler',
-		'version' => $info['version'],
-		'url'     => 'https://github.com/Trentutleiefirma/T-rent.no',
-		'package' => TRENT_FORDELER_KILDE . 't-rent-fordeler.zip',
-	);
-}
-add_filter( 'update_plugins_github.com', 'trent_fordeler_oppdatering', 10, 3 );
-
-/** Aldri automatisk: du godkjenner hver oppdatering selv. */
-function trent_fordeler_ikke_automatisk( $update, $item ) {
-	return isset( $item->plugin ) && plugin_basename( __FILE__ ) === $item->plugin ? false : $update;
-}
-add_filter( 'auto_update_plugin', 'trent_fordeler_ikke_automatisk', 99, 2 );
 
 /** Norsk og engelsk tekst skrives ut sammen; språkklassen på body velger. */
 function trent_fordeler_tekst( $no, $en ) {
@@ -97,8 +66,8 @@ function trent_fordeler_assets() {
 		return;
 	}
 	$url = plugin_dir_url( __FILE__ );
-	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.4.0' );
-	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.4.0', true );
+	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.5.0' );
+	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.5.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'trent_fordeler_assets', 999 );
 
