@@ -5,13 +5,15 @@
 	var merke = document.querySelector( '#masthead .site-branding' );
 	var panel = document.getElementById( 'trf-panel' );
 
-	if ( ! mal || ! merke || ! panel ) {
+	if ( ! panel ) {
 		return;
 	}
 
-	merke.appendChild( mal.content.cloneNode( true ) );
+	if ( mal && merke ) {
+		merke.appendChild( mal.content.cloneNode( true ) );
+	}
 
-	merke.addEventListener( 'click', function ( event ) {
+	document.addEventListener( 'click', function ( event ) {
 		if ( event.target.closest( '.trf-apne' ) ) {
 			panel.showModal();
 		}

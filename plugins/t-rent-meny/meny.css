@@ -1,0 +1,98 @@
+/* Bare der temaet viser menyknappen. PC beholder den vannrette menyen. */
+body .trm-en, body.trent-lang-en .trm-no { display: none; }
+body.trent-lang-en .trm-en { display: inline; }
+dialog.trm-panel:not([open]) { display: none; }
+
+@media screen and (max-width: 900px) {
+	/* Tre tynne streker i stedet for det tunge ikonet. */
+	#masthead .main-navigation button.menu-toggle {
+		width: 44px !important;
+		min-width: 44px !important;
+		height: 44px !important;
+	}
+	#masthead .main-navigation button.menu-toggle i { display: none !important; }
+	#masthead .main-navigation button.menu-toggle::after {
+		content: "";
+		display: block;
+		width: 26px;
+		height: 2.5px;
+		border-radius: 2px;
+		background: #161616;
+		box-shadow: 0 -8px 0 #161616, 0 8px 0 #161616;
+	}
+
+	body.trm-klar #masthead #trent-language-switcher { display: none !important; }
+}
+
+/* Samme stil som fordelspanelet, men høyere. */
+dialog.trm-panel {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 480px;
+	height: 82vh;
+	height: 82dvh;
+	max-height: none;
+	margin: auto auto 0;
+	padding: 0 0 16px;
+	border: 0;
+	border-radius: 18px 18px 0 0;
+	background: #fdc000;
+	color: #161616;
+	overflow-y: auto;
+}
+dialog.trm-panel::backdrop { background: rgba(0, 0, 0, .55); }
+.trm-topp { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 20px; background: #161616; }
+.trm-topp h2 { flex: 1; margin: 0; font-size: 22px; font-weight: 400; color: #fdc000; }
+.trm-topp form { margin: 0; }
+body .trm-panel button.trm-lukk {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	color: #fdc000 !important;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* Språkvalget, lite og øverst. Gul kant så det synes på den svarte linjen. */
+.trm-panel .trent-language-switcher {
+	position: static;
+	border-color: #fdc000;
+	box-shadow: none;
+}
+
+.trm-panel ul { margin: 0 !important; padding: 0 20px !important; list-style: none; }
+.trm-panel li { margin: 0 !important; border-top: 1px solid rgba(22, 22, 22, .25); }
+.trm-panel li:first-child { border-top: 0; }
+body .trm-panel li a {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 0;
+	color: #161616 !important;
+	font-size: 20px;
+	line-height: 1.25;
+	text-decoration: none;
+}
+body .trm-panel li a[aria-current="page"] span:last-child { text-decoration: underline; text-underline-offset: 5px; }
+.trm-ikon {
+	display: inline-flex;
+	flex: 0 0 38px;
+	align-items: center;
+	justify-content: center;
+	height: 38px;
+	border-radius: 50%;
+	background: #161616;
+}
+.trm-ikon svg {
+	width: 24px;
+	height: 24px;
+	fill: none;
+	stroke: #fdc000;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: T-Rent Fordeler på forsiden
- * Description: Kompakt topp på forsiden med tre små fordeler og et panel med mer info.
- * Version: 1.7.0
+ * Description: Rad med små fordeler helt øverst på forsiden og et panel med mer info.
+ * Version: 1.8.0
  * Author: T-Rent
  */
 
@@ -13,7 +13,7 @@ function trent_fordeler_tekst( $no, $en ) {
 	return '<span class="trf-no">' . esc_html( $no ) . '</span><span class="trf-en" lang="en">' . esc_html( $en ) . '</span>';
 }
 
-/** Ikon, kort tekst og forklaring. De tre første vises på forsiden, alle i panelet. */
+/** Ikon, kort tekst og forklaring. Mobil viser de fire første øverst, bredere skjermer alle. */
 function trent_fordeler_liste() {
 	return array(
 		array(
@@ -66,10 +66,25 @@ function trent_fordeler_assets() {
 		return;
 	}
 	$url = plugin_dir_url( __FILE__ );
-	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.7.0' );
-	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.7.0', true );
+	wp_enqueue_style( 'trent-fordeler', $url . 'fordeler.css', array(), '1.8.0' );
+	wp_enqueue_script( 'trent-fordeler', $url . 'fordeler.js', array(), '1.8.0', true );
 }
 add_action( 'wp_enqueue_scripts', 'trent_fordeler_assets', 999 );
+
+/** Raden helt øverst. Skrives rett etter body, så siden ikke hopper når den lastes. */
+function trent_fordeler_linje() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	echo '<div class="trf-linje"><ul>';
+	foreach ( trent_fordeler_liste() as $f ) {
+		echo '<li><button type="button" class="trf-apne">' . trent_fordeler_ikon( $f[0] ) . trent_fordeler_tekst( ...$f[1] ) . '</button></li>';
+	}
+	$mer = '<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>';
+	echo '<li class="trf-mer"><button type="button" class="trf-apne">' . trent_fordeler_ikon( $mer ) . trent_fordeler_tekst( 'Les om alle', 'See all' ) . '</button></li>';
+	echo '</ul></div>';
+}
+add_action( 'wp_body_open', 'trent_fordeler_linje', 5 );
 
 function trent_fordeler_footer() {
 	if ( ! is_front_page() ) {
@@ -79,12 +94,6 @@ function trent_fordeler_footer() {
 
 	echo '<template id="trf-mal"><div class="trf">';
 	echo '<p class="trf-tider">' . trent_fordeler_tekst( 'Man-fre 8-20 · Lør-søn 9-20', 'Mon-Fri 8-20 · Sat-Sun 9-20' ) . '</p>';
-	echo '<ul class="trf-rad">';
-	foreach ( array_slice( $liste, 0, 3 ) as $f ) {
-		echo '<li><button type="button" class="trf-apne">' . trent_fordeler_ikon( $f[0] ) . trent_fordeler_tekst( ...$f[1] ) . '</button></li>';
-	}
-	echo '</ul>';
-	echo '<button type="button" class="trf-apne trf-mer">' . trent_fordeler_tekst( 'Les alle fordeler', 'See all benefits' ) . ' →</button>';
 	echo '</div></template>';
 
 	echo '<dialog id="trf-panel" class="trf-panel" aria-labelledby="trf-tittel">';
