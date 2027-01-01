@@ -4,18 +4,19 @@ body.trent-lang-en .trm-en { display: inline; }
 dialog.trm-panel:not([open]) { display: none; }
 
 @media screen and (max-width: 900px) {
-	/* Tre tynne streker i stedet for det tunge ikonet. */
-	#masthead .main-navigation button.menu-toggle {
+	/* Tre tynne streker i stedet for det tunge ikonet.
+	   «body» foran gjør at dette vinner over sidens «Ekstra CSS», som lastes senere. */
+	body #masthead .main-navigation button.menu-toggle {
 		width: 44px !important;
 		min-width: 44px !important;
 		height: 44px !important;
 	}
-	#masthead .main-navigation button.menu-toggle i { display: none !important; }
-	#masthead .main-navigation button.menu-toggle::after {
+	body #masthead .main-navigation button.menu-toggle i { display: none !important; }
+	body #masthead .main-navigation button.menu-toggle::after {
 		content: "";
 		display: block;
 		width: 26px;
-		height: 2.5px;
+		height: 2px;
 		border-radius: 2px;
 		background: #161616;
 		box-shadow: 0 -8px 0 #161616, 0 8px 0 #161616;

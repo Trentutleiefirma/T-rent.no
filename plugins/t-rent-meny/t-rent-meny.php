@@ -2,7 +2,7 @@
 /**
  * Plugin Name: T-Rent Mobilmeny
  * Description: Slankere menyknapp og en ryddig meny nedenfra, med språkvalget øverst og åpningstidene nederst. Bare på mobil og nettbrett.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: T-Rent
  */
 
@@ -10,8 +10,8 @@ defined( 'ABSPATH' ) || exit;
 
 function trent_meny_assets() {
 	$url = plugin_dir_url( __FILE__ );
-	wp_enqueue_style( 'trent-meny', $url . 'meny.css', array(), '1.0.0' );
-	wp_enqueue_script( 'trent-meny', $url . 'meny.js', array(), '1.0.0', true );
+	wp_enqueue_style( 'trent-meny', $url . 'meny.css', array(), '1.0.1' );
+	wp_enqueue_script( 'trent-meny', $url . 'meny.js', array(), '1.0.1', true );
 }
 add_action( 'wp_enqueue_scripts', 'trent_meny_assets', 999 );
 
