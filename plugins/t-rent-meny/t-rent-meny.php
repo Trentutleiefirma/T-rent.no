@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: T-Rent Mobilmeny
- * Description: Slankere menyknapp og en større meny i samme stil som fordelspanelet, med språkvalget øverst. Bare på mobil og nettbrett.
+ * Description: Slankere menyknapp og en ryddig meny nedenfra, med språkvalget øverst og åpningstidene nederst. Bare på mobil og nettbrett.
  * Version: 1.0.0
  * Author: T-Rent
  */
@@ -21,6 +21,8 @@ function trent_meny_panel() {
 	echo '<div class="trm-topp"><h2 id="trm-tittel"><span class="trm-no">Meny</span><span class="trm-en" lang="en">Menu</span></h2>';
 	echo '<div class="trm-sprak"></div>';
 	echo '<form method="dialog"><button class="trm-lukk" aria-label="Lukk / Close" autofocus>×</button></form></div>';
-	echo '<nav><ul></ul></nav></dialog>';
+	echo '<nav><ul></ul></nav>';
+	echo '<p class="trm-bunn"><span class="trm-no">Personlig service hele veien<small>Man-fre 8-20 · Lør-søn 9-20</small></span>';
+	echo '<span class="trm-en" lang="en">Personal service all the way<small>Mon-Fri 8-20 · Sat-Sun 9-20</small></span></p></dialog>';
 }
 add_action( 'wp_footer', 'trent_meny_panel', 5 );
